@@ -1,18 +1,17 @@
 #!/usr/bin/python3
+"""Module that reads stdin line by line and computes log metrics."""
 
-import sys
 import re
+import sys
 
 
 def print_stats(total_size, status_codes):
-    """
-    Prints current statistics
+    """Print current log statistics.
 
     Args:
-        total_size: accumulated file size
-        status_codes: dictionary of status codes
+        total_size (int): Accumulated file size from logs.
+        status_codes (dict): Dictionary mapping status codes to their counts.
     """
-
     print("File size: {}".format(total_size))
 
     for code in sorted(status_codes):
@@ -20,10 +19,7 @@ def print_stats(total_size, status_codes):
 
 
 def main():
-    """
-    Main log parser
-    """
-
+    """Parse log entries from standard input and report statistics."""
     total_size = 0
     status_codes = {}
     valid_lines = 0
