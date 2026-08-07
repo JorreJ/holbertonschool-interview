@@ -71,6 +71,15 @@ def main():
             if v != 0
         })
 
+    else:
+        print_stats(
+            total_size,
+            {
+                k: v for k, v in status_codes.items()
+                if v != 0
+            }
+        )
+
 
 if __name__ == "__main__":
     main()
