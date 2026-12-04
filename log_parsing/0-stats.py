@@ -25,7 +25,7 @@ def main():
     line_count = 0
 
     pattern = re.compile(
-        r'^\d{1,3}(?:\.\d{1,3}){3} - \[.*?\] '
+        r'^.+ - \[.+\] '
         r'"GET /projects/260 HTTP/1\.1" '
         r'(\d+) (\d+)$'
     )
