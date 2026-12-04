@@ -10,6 +10,7 @@
 skiplist_t *linear_skip(skiplist_t *head, int value)
 {
 	skiplist_t *current, *start;
+
 	if (head == NULL)
 		return (NULL);
 
