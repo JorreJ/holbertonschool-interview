@@ -1,4 +1,3 @@
-
 #include "search.h"
 
 /**
@@ -10,49 +9,45 @@
  */
 skiplist_t *linear_skip(skiplist_t *head, int value)
 {
-    skiplist_t *current, *start;
+	skiplist_t *current, *start;
 
-    if (head == NULL)
-        return (NULL);
+	if (head == NULL)
+		return (NULL);
 
-    current = head;
-    start = head;
+	current = head;
+	start = head;
 
-    while (current->express != NULL && current->n < value)
-    {
-        printf("Value checked at index [%lu] = [%d]\n",
-               current->express->index, current->express->n);
+	while (current->express != NULL && current->n < value)
+	{
+		start = current;
+		current = current->express;
+		printf("Value checked at index [%lu] = [%d]\n",
+		       current->index, current->n);
+	}
 
-        start = current;
-        current = current->express;
-    }
+	if (current->n < value)
+	{
+		start = current;
+		while (current->next != NULL)
+			current = current->next;
+	}
 
-    if (current->n < value && current->express == NULL)
-    {
-        printf("Value checked at index [%lu] = [%d]\n",
-               current->index, current->n);
-    }
+	printf("Value found between indexes [%lu] and [%lu]\n",
+	       start->index, current->index);
 
-    if (current->n >= value)
-        printf("Value found between indexes [%lu] and [%lu]\n",
-               start->index, current->index);
-    else
-        printf("Value found between indexes [%lu] and [%lu]\n",
-               current->index, current->index + 1);
+	while (start != NULL && start->index <= current->index)
+	{
+		printf("Value checked at index [%lu] = [%d]\n",
+		       start->index, start->n);
 
-    while (start != NULL && start->index <= current->index)
-    {
-        printf("Value checked at index [%lu] = [%d]\n",
-               start->index, start->n);
+		if (start->n == value)
+			return (start);
 
-        if (start->n == value)
-            return (start);
+		if (start->n > value)
+			return (NULL);
 
-        if (start->n > value)
-            return (NULL);
+		start = start->next;
+	}
 
-        start = start->next;
-    }
-
-    return (NULL);
+	return (NULL);
 }
