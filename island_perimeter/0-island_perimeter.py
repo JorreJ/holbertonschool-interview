@@ -1,5 +1,17 @@
 #!/usr/bin/python3
+"""Module that calculates the perimeter of an island described in a grid."""
+
+
 def island_perimeter(grid):
+    """Calculate the perimeter of the island described in grid.
+
+    Args:
+        grid (list of list of int): A 2D grid of integers where 0 represents
+            water and 1 represents land.
+
+    Returns:
+        int: The total perimeter of the island.
+    """
     perimeter = 0
 
     for i in range(len(grid)):
