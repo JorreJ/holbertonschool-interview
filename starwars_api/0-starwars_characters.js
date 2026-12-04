@@ -21,7 +21,7 @@ request(url, (error, response, body) => {
 
   let index = 0;
 
-  function getCharacter() {
+  function getCharacter () {
     if (index >= characters.length) {
       return;
     }
