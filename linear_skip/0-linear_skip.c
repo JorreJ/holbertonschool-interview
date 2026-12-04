@@ -10,20 +10,20 @@
  */
 skiplist_t *linear_skip(skiplist_t *head, int value)
 {
-    skiplist_t *current, *previous;
+    skiplist_t *current, *start;
 
     if (head == NULL)
         return (NULL);
 
     current = head;
-    previous = head;
+    start = head;
 
     while (current->express != NULL && current->n < value)
     {
         printf("Value checked at index [%lu] = [%d]\n",
                current->express->index, current->express->n);
 
-        previous = current;
+        start = current;
         current = current->express;
     }
 
@@ -33,31 +33,25 @@ skiplist_t *linear_skip(skiplist_t *head, int value)
                current->index, current->n);
     }
 
-    if (current->express == NULL && current->n < value)
-    {
+    if (current->n >= value)
         printf("Value found between indexes [%lu] and [%lu]\n",
-               current->index, current->next->next->index);
-    }
+               start->index, current->index);
     else
-    {
         printf("Value found between indexes [%lu] and [%lu]\n",
-               previous->index, current->index);
-    }
+               current->index, current->index + 1);
 
-    previous = current;
-
-    while (previous != NULL)
+    while (start != NULL && start->index <= current->index)
     {
         printf("Value checked at index [%lu] = [%d]\n",
-               previous->index, previous->n);
+               start->index, start->n);
 
-        if (previous->n == value)
-            return (previous);
+        if (start->n == value)
+            return (start);
 
-        if (previous->n > value)
+        if (start->n > value)
             return (NULL);
 
-        previous = previous->next;
+        start = start->next;
     }
 
     return (NULL);
