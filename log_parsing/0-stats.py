@@ -1,15 +1,25 @@
 #!/usr/bin/python3
-import sys
+"""Script that reads log lines from standard input and computes metrics."""
+
 import re
+import sys
 
 
 def print_stats(total_size, status_codes):
+    """Print the accumulated file size and status code counts.
+
+    Args:
+        total_size (int): Total size of processed responses in bytes.
+        status_codes (dict): Dictionary mapping HTTP status codes (int) to
+            their occurrence counts (int).
+    """
     print("File size: {}".format(total_size))
     for code in sorted(status_codes):
         print("{}: {}".format(code, status_codes[code]))
 
 
 def main():
+    """Read log lines from stdin and periodically output aggregated metrics."""
     total_size = 0
     status_codes = {}
     line_count = 0
