@@ -19,7 +19,7 @@ def print_stats(total_size, status_codes):
 
 
 def main():
-    """Read log lines from stdin and periodically output aggregated metrics."""
+    """Read log lines from stdin and output aggregated metrics."""
     total_size = 0
     status_codes = {}
     line_count = 0
@@ -32,8 +32,7 @@ def main():
 
     try:
         for line in sys.stdin:
-            line = line.strip()
-            match = pattern.match(line)
+            match = pattern.match(line.strip())
 
             if not match:
                 continue
@@ -46,11 +45,14 @@ def main():
 
             total_size += size
             status_codes[status] = status_codes.get(status, 0) + 1
-
             line_count += 1
 
             if line_count % 10 == 0:
                 print_stats(total_size, status_codes)
+
+        # Afficher les statistiques restantes à la fin de stdin
+        if line_count % 10 != 0:
+            print_stats(total_size, status_codes)
 
     except KeyboardInterrupt:
         print_stats(total_size, status_codes)
