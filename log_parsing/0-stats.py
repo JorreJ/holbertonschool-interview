@@ -5,7 +5,13 @@ import sys
 
 
 def print_stats(total_size, status_codes):
-    """Print the accumulated file size and status code counts."""
+    """Print the accumulated file size and status code counts.
+
+    Args:
+        total_size (int): Total size of processed responses in bytes.
+        status_codes (dict): Dictionary mapping HTTP status codes (int) to
+            their occurrence counts (int).
+    """
     print("File size: {}".format(total_size))
     for code in sorted(status_codes):
         print("{}: {}".format(code, status_codes[code]))
@@ -31,7 +37,8 @@ def main():
             except ValueError:
                 continue
 
-            # 2. Compter le code statut uniquement s'il est valide (avant-dernier élément)
+            # 2. Compter le code statut uniquement s'il est valide
+            # (avant-dernier élément)
             status = parts[-2]
             if status in valid_codes:
                 code = int(status)
