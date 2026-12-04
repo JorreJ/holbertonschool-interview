@@ -51,7 +51,7 @@ def main():
                 print_stats(total_size, status_codes)
 
         # Afficher les statistiques restantes à la fin de stdin
-        if line_count % 10 != 0:
+        if line_count % 10 != 0 or line_count == 0:
             print_stats(total_size, status_codes)
 
     except KeyboardInterrupt:
