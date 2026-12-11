@@ -1,83 +1,71 @@
-#include <stdio.h>
 #include "search_algos.h"
 
 /**
- * print_array - Prints the array being searched
- * @array: Pointer to the first element
- * @size: Number of elements
+ * print_array - Affiche un sous-tableau d'entiers
+ * @array: Pointeur vers le premier élément du tableau
+ * @left: Index de début
+ * @right: Index de fin
  */
-void print_array(int *array, size_t size)
+void print_array(int *array, size_t left, size_t right)
 {
 	size_t i;
 
 	printf("Searching in array: ");
-
-	for (i = 0; i < size; i++)
+	for (i = left; i <= right; i++)
 	{
-		printf("%d", array[i]);
-		if (i < size - 1)
+		if (i > left)
 			printf(", ");
+		printf("%d", array[i]);
 	}
 	printf("\n");
 }
 
 /**
- * advanced_binary_recursive - Searches recursively for the first occurrence
- * @array: Pointer to the first element
- * @left: Starting index
- * @right: Ending index
- * @value: Value to search for
+ * binary_recursive - Recherche récursivement la première occurrence d'une valeur
+ * @array: Pointeur vers le premier élément du tableau
+ * @left: Index de début du sous-tableau
+ * @right: Index de fin du sous-tableau
+ * @value: Valeur à rechercher
  *
- * Return: First index of value, or -1 if not found
+ * Return: L'index de la première occurrence, ou -1 si non trouvée
  */
-int advanced_binary_recursive(int *array, size_t left,
-			      size_t right, int value)
+int binary_recursive(int *array, size_t left, size_t right, int value)
 {
 	size_t mid;
-	int result;
 
 	if (left > right)
 		return (-1);
 
-	print_array(array + left, right - left + 1);
+	print_array(array, left, right);
 
 	mid = left + (right - left) / 2;
 
+	/* Si on trouve la valeur ET qu'elle est soit au tout début, */
+	/* soit différente de l'élément juste avant elle : c'est la 1ère occurrence */
+	if (array[mid] == value && (mid == left || array[mid - 1] != value))
+		return ((int)mid);
+
+	/* Si la valeur est <= à l'élément du milieu, on continue à gauche */
+	/* (y compris si array[mid] == value, pour trouver une occurrence plus tôt) */
 	if (array[mid] >= value)
-	{
-		if (mid == left)
-			return (array[mid] == value ? (int)mid : -1);
+		return (binary_recursive(array, left, mid, value));
 
-		result = advanced_binary_recursive(array, left,
-						   mid - 1, value);
-
-		if (result != -1)
-			return (result);
-
-		if (array[mid] == value)
-			return ((int)mid);
-	}
-	else
-	{
-		return (advanced_binary_recursive(array, mid + 1,
-						  right, value));
-	}
-
-	return (-1);
+	/* Sinon, on cherche strictement à droite */
+	return (binary_recursive(array, mid + 1, right, value));
 }
 
 /**
- * advanced_binary - Searches for the first occurrence of a value
- * @array: Pointer to the first element
- * @size: Number of elements
- * @value: Value to search for
+ * advanced_binary - Recherche une valeur dans un tableau trié d'entiers
+ * @array: Pointeur vers le premier élément du tableau
+ * @size: Nombre d'éléments dans le tableau
+ * @value: Valeur à rechercher
  *
- * Return: First index of value, or -1 if not found
+ * Return: Le premier index où se trouve value, ou -1 si absent / NULL
  */
 int advanced_binary(int *array, size_t size, int value)
 {
 	if (array == NULL || size == 0)
 		return (-1);
 
-	return (advanced_binary_recursive(array, 0, size - 1, value));
+	return (binary_recursive(array, 0, size - 1, value));
 }
