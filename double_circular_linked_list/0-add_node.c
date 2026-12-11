@@ -51,7 +51,7 @@ List *add_node_end(List **list, char *str)
 }
 
 /**
- * add_node_begin - Adds a new node at the beginning of a circular doubly linked list
+ * add_node_begin - Adds a node at the beginning of circular doubly linked list
  *
  * @list: Pointer to the head of the list
  * @str: String to copy into the new node
