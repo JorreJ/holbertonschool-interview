@@ -75,45 +75,33 @@ int heap_extract(heap_t **root)
 	heap_t *last;
 	heap_t *parent;
 	int value;
-
 	if (!root || !*root)
 		return (0);
-
 	value = (*root)->n;
-
 	if (!(*root)->left && !(*root)->right)
 	{
 		free(*root);
 		*root = NULL;
 		return (value);
 	}
-
 	last = get_last_node(*root);
 	parent = last->parent;
-
 	if (parent->left == last)
 		parent->left = NULL;
 	else
 		parent->right = NULL;
-
 	last->parent = NULL;
-
 	if (last != *root)
 	{
 		last->left = (*root)->left;
 		last->right = (*root)->right;
-
 		if (last->left)
 			last->left->parent = last;
-
 		if (last->right)
 			last->right->parent = last;
-
 		free(*root);
 		*root = last;
 	}
-
 	sift_down(*root);
-
 	return (value);
 }
