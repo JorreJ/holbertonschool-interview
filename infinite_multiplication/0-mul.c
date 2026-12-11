@@ -43,35 +43,28 @@ char *multiply(char *num1, char *num2)
 	result = calloc(len1 + len2, sizeof(int));
 	if (result == NULL)
 		return (NULL);
-
 	for (i = len1 - 1; i >= 0; i--)
 	{
 		for (j = len2 - 1; j >= 0; j--)
 		{
 			sum = (num1[i] - '0') * (num2[j] - '0');
 			sum += result[i + j + 1];
-
 			result[i + j + 1] = sum % 10;
 			result[i + j] += sum / 10;
 		}
 	}
-
 	output = malloc(len1 + len2 + 1);
 	if (output == NULL)
 	{
 		free(result);
 		return (NULL);
 	}
-
 	i = 0;
 	while (i < len1 + len2 - 1 && result[i] == 0)
 		i++;
-
 	for (; i < len1 + len2; i++)
 		output[k++] = result[i] + '0';
-
 	output[k] = '\0';
-
 	free(result);
 	return (output);
 }
