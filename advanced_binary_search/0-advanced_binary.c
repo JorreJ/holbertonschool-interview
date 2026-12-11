@@ -31,9 +31,10 @@ void print_array(int *array, size_t size)
  * Return: First index of value, or -1 if not found
  */
 int advanced_binary_recursive(int *array, size_t left,
-				  size_t right, int value)
+			      size_t right, int value)
 {
 	size_t mid;
+	int result;
 
 	if (left > right)
 		return (-1);
@@ -42,21 +43,27 @@ int advanced_binary_recursive(int *array, size_t left,
 
 	mid = left + (right - left) / 2;
 
-	if (array[mid] == value)
+	if (array[mid] >= value)
 	{
-		if (mid == left || array[mid - 1] != value)
+		if (mid == left)
+			return (array[mid] == value ? (int)mid : -1);
+
+		result = advanced_binary_recursive(array, left,
+						   mid - 1, value);
+
+		if (result != -1)
+			return (result);
+
+		if (array[mid] == value)
 			return ((int)mid);
-
-		return (advanced_binary_recursive(array, left,
-						  mid - 1, value));
 	}
-
-	if (array[mid] < value)
+	else
+	{
 		return (advanced_binary_recursive(array, mid + 1,
 						  right, value));
+	}
 
-	return (advanced_binary_recursive(array, left,
-					  mid - 1, value));
+	return (-1);
 }
 
 /**
