@@ -36,7 +36,7 @@ char *multiply(char *num1, char *num2)
 	int len1 = strlen(num1);
 	int len2 = strlen(num2);
 	int *result;
-	int i, j, sum, carry;
+	int i, j, sum;
 	char *output;
 	int k = 0;
 
