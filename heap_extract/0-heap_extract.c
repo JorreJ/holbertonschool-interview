@@ -75,6 +75,7 @@ int heap_extract(heap_t **root)
 	heap_t *last;
 	heap_t *parent;
 	int value;
+
 	if (!root || !*root)
 		return (0);
 	value = (*root)->n;
