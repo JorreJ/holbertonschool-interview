@@ -23,7 +23,7 @@ static int get_max(int *array, size_t size)
 }
 
 /**
- * counting_sort_radix - Sorts an array according to the digit represented by exp
+ * counting_sort_radix - Sorts an array according to the digit in exp
  *
  * @array: Array of integers
  * @size: Number of elements in the array
